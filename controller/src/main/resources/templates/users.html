@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:replace="~{fragments/head :: head('Users')}"></div>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+    <h1 class="mb-4">Users</h1>
+    <div th:replace="~{fragments/flash :: flash}"></div>
+    <div class="alert alert-warning" role="alert" th:if="${issuedPassword}">
+        Password for <strong th:text="${issuedUser}">user</strong>:
+        <code class="user-select-all" th:text="${issuedPassword}">password</code><br/>
+        Give it to them now &mdash; it is not shown again. They must change it at first sign-in.
+    </div>
+    <table class="table align-middle">
+        <thead>
+        <tr><th>Username</th><th>Status</th><th>Role</th><th>Requested</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${users}">
+            <td th:text="${u.username}">name</td>
+            <td>
+                <span class="badge text-bg-warning" th:if="${u.pending}">Pending approval</span>
+                <span class="badge text-bg-success" th:unless="${u.pending}">Active</span>
+            </td>
+            <td th:text="${u.admin} ? 'Admin' : 'User'">User</td>
+            <td th:text="${#temporals.format(u.createdAt, 'yyyy-MM-dd HH:mm')}">date</td>
+            <td class="text-end">
+                <form method="post" class="d-inline" th:if="${u.pending}"
+                      th:action="@{/users/{id}/approve(id=${u.id})}">
+                    <button class="btn btn-sm btn-success" type="submit">Approve</button>
+                </form>
+                <form method="post" class="d-inline" th:if="${!u.pending and u.username != currentUser}"
+                      th:action="@{/users/{id}/reset(id=${u.id})}"
+                      onsubmit="return confirm('Generate a new password for this user?');">
+                    <button class="btn btn-sm btn-outline-secondary" type="submit">Reset password</button>
+                </form>
+                <form method="post" class="d-inline" th:if="${u.username != currentUser}"
+                      th:action="@{/users/{id}/delete(id=${u.id})}"
+                      onsubmit="return confirm('Remove this user?');">
+                    <button class="btn btn-sm btn-outline-danger" type="submit"
+                            th:text="${u.pending} ? 'Reject' : 'Remove'">Remove</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

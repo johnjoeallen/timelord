@@ -54,6 +54,11 @@ timelord:
     offline-minimum-seconds: 90
   agent-defaults:
     heartbeat-interval-seconds: ${TIMELORD_HEARTBEAT_INTERVAL_SECONDS:30}
+  security:
+    # Optional. Without it a random admin password is generated and printed on first start.
+    admin-password: ${TIMELORD_ADMIN_PASSWORD:}
+    # Set to true for one start to regenerate the admin password (lost-password recovery).
+    reset-admin-password: ${TIMELORD_RESET_ADMIN_PASSWORD:false}
   heartbeat:
     history-retention-days: ${TIMELORD_HEARTBEAT_RETENTION_DAYS:7}
 

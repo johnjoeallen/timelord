@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:replace="~{fragments/head :: head('Request an account')}"></div>
+<body>
+<div class="container" style="max-width: 24rem;">
+    <h1 class="h3 text-center mt-5 mb-4"><span class="text-primary">Time</span>Lord</h1>
+    <div th:replace="~{fragments/flash :: flash}"></div>
+    <p class="text-body-secondary">
+        Choose a username. An administrator has to approve the request, and will then give you a
+        password to sign in with.
+    </p>
+    <form method="post" th:action="@{/register}">
+        <div class="mb-3">
+            <label class="form-label" for="username">Username</label>
+            <input class="form-control" id="username" name="username" autocomplete="username"
+                   pattern="[A-Za-z0-9._\-]{3,50}" autofocus required/>
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Request account</button>
+    </form>
+    <p class="text-center mt-3"><a th:href="@{/login}">Back to sign in</a></p>
+</div>
+</body>
+</html>

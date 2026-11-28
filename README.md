@@ -70,6 +70,15 @@ $ cp .env.example .env        # edit TIMELORD_PUBLIC_URL to your LAN IP
 $ docker compose up -d        # pulls postgres + controller, no source needed
 ```
 
+The dashboard and admin API require sign-in. On first start the controller creates an `admin` user
+and prints a generated password in its log (`docker compose logs controller`); you are asked to
+change it at first login. Set `TIMELORD_ADMIN_PASSWORD` to choose the initial password yourself, or
+`TIMELORD_RESET_ADMIN_PASSWORD=true` for one start to regenerate it if it's lost. New people use "Request an account" on the login page (username only, no password); an admin
+approves them under **Users**, which shows a one-time generated password to hand over (changed at
+first login). Agents are
+unaffected: `/api/v1/agents/**`, `/api/v1/system/info` and `/actuator/health` stay open. Scripts can
+use HTTP Basic (`curl -u admin:… http://localhost:9099/api/v1/devices`).
+
 Either way, open `http://localhost:9099` for the dashboard, or:
 
 ```console

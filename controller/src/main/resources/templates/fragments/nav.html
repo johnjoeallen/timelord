@@ -16,6 +16,17 @@
                     <a class="nav-link" th:href="@{/}">Dashboard</a>
                     <a class="nav-link" th:href="@{/schedules}">Schedules</a>
                     <a class="nav-link" th:href="@{/events}">Events</a>
+                    <a class="nav-link" th:href="@{/users}" th:if="${isAdmin}">Users
+                        <span class="badge text-bg-warning" th:if="${pendingUsers > 0}" th:text="${pendingUsers}">1</span>
+                    </a>
+                </div>
+                <div class="navbar-nav ms-auto align-items-sm-center gap-sm-2"
+                     th:if="${currentUser != null}">
+                    <a class="nav-link" th:href="@{/account/password}"
+                       th:text="${currentUser}">admin</a>
+                    <form method="post" th:action="@{/logout}" class="d-inline">
+                        <button class="btn btn-sm btn-outline-secondary" type="submit">Sign out</button>
+                    </form>
                 </div>
             </div>
         </div>
